@@ -22,7 +22,7 @@ img{display:block;max-width:100%}
 main,nav{position:relative;z-index:3}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(16px,4vw,40px);transition:background .4s ease,opacity 1.4s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)}
-nav.solid{background:rgba(6,9,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.solid{background:rgba(6,9,8,.94);border-bottom:1px solid var(--line)}
 html.intro-on nav{opacity:0;transform:translateY(-10px);pointer-events:none}
 nav .mark,nav .links a{transition:opacity 1.2s cubic-bezier(.16,1,.3,1) calc(.15s + var(--d,0s)),transform 1.2s cubic-bezier(.16,1,.3,1) calc(.15s + var(--d,0s)),color .2s}
 html.intro-on nav .mark,html.intro-on nav .links a{opacity:0;transform:translateY(-8px)}
@@ -505,11 +505,14 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 </main>
 
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" async onload="window.__bg&&window.__bg()"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones (also in "desktop site" mode) and older or low-memory devices get lighter rendering; the look stays the same
+const TOUCH=matchMedia('(pointer:coarse)').matches,NC=navigator.connection||{};
+const LOW=(navigator.deviceMemory>0&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4)||!!NC.saveData||/2g|3g/.test(NC.effectiveType||'');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const D=id=>'https://drive.google.com/file/d/'+id+'/view';
 const PORT=["1UqU4plTUhhaBo5n_SfB9MHz5RpoTIJZH", "1E7pnIUjrsAtClAjln7k24sSvm_O4Ggli", "1j2zVECmBUvE_B5dmh3risdco9XkftYJR", "1UXNN6RAdnuWmEejCVvihK8yXo8OPFnq1", "1_oUAiMefYKWZSdQkVwM3wlDBUjOzsmPw", "1d-cxkcsiT4B6fU-rMM8sbGA9ucWLc3Dr", "1CcuysdNjstJqF5LBsKADIvxIZT-Owcma", "1CMzVTa4O4GtaVKAW_ScMdB89gAtqDh2M", "1cxxRn6_Ec546VitX4c5fZh_Hxvoz0ac8", "1zQEiRRFjOmn-229YNxTt-jY6MlxwfoxM", "1ibcK1XgWpo0gi-we_aFRSpQB8baZxcib", "10T1nm9QBC_MNrB0K_o11YPgIp8A2x1jT", "1iTQcM-QVQZvHvrqW2isvsoPvys42kLp5", "11uMlNUckUmQs-u_3wWJIwaz8S-Pr9ves", "11hpKhPuD62ugmGukCZd6zMyRJ5sHGL7I", "1DtXN6RtCOu1h18xfZLDlYr80prs2CR0E", "1Ad1sx0k9WPKcw0BOfO2l14brzmCBkk6a", "1ZBpgNmZXNPM0uAP6BI94yAchx7rztwJv", "1DAkDZUM5beFN9Inhet4aCcYZQLBx0SYU", "1Or0SZybHgHBBWtT7SMDPp88UrlHYb62v", "1Aj_KhBe9yiLFdPWo3Gzh2HzTC-Y008Ht", "1cfECehE5AxDKWnEdskSx8am0FS1tvGcM", "1MmknBjw1dYfNCEvSRTUdBopEvAj0uG-U", "19TjDQN9Pwu2UHs9s1JI6Od_FOBNbS3vN", "1rzajTPBEpwIhkRDJ5zYYs8ey9AuC5ti6", "1vVT8wExNpYkhHnquXlIX8_Y7vMD-MLQe", "1198VewVpNJrtARGDnwU_7b8xgln3NRcT", "1yf0g5PwzSHJ_7CtMSUNdvvUUxRF0z-tT", "1eAXmUASwM7NFy07a-9WpRBFfIkjRfs6P", "1fq5U7G78bZgqsefJoFKI470YMqRqgkG2", "1R07LbVnp8N1B37kNLryW3hNPdijAntnH", "1nW4Tag4s0g_bZVYq1ctuxHoYrb3ZNCjc", "1TGIim7T0RLw9Y6iDqzGrn-UxGB9eW20r", "1KXxfAFuElAlVq6j1XH3jqlnN60IySCWR", "1eN2EvLUYpALd_WuwDcYdRvoi9O96kpOK", "1QTifURwM8ZGxtB5siRoReFwVQ0ygZLgA", "1IKf2WjG4tSez2iD9N9I4Vv0cGhZRxcgT", "1bcg0IeaxLh3YHXY9-sQEZAoOoSnPVNJN", "13utCRS7-UOmeCpsO2TIpo5AdU9UFhi-p", "13P5ue5VbvyIsLKJIGERy34KuSFsjy6so", "1ZjQCOAJKyOr5Gkf7XNSguRZq3-4Y73iO", "1bvpE0Rjwiy1ioW-8TQsl-TjXRWjj-lxF", "1_YhzxV3Sn2oeI_IM2p06WNnPfkSUVa3R", "1QZ29zR_m9aZmNST8eqJDkPokMCfNS853", "1A5bdSN3MA5L8AqMjUWUTrdooZJRPUTEy", "1MM5t6jF0kYy-65RTpGcUDnslbbYXhCE4", "1IfEAZaQzQlJiYOlEzvpeq3rLuZtryU-F", "1XxSkF4pdqjnRMeIwwH_vhTnURO1AIIRj", "1dPTLopuL8jlSfC81Ntl1j3Ff1Ka8G2Iw", "174jkOGXMEQHF3R0H8MxIr1p-Jr7vTC_Q", "18ZN4fF9d8GJxUTmYCyhjzJZsO49EIqyR", "1-KDDa-WOoXW4OjRwt2mx9exMCaCV0R5y", "1-aKhC-fbF4odL7rbv4it5Wk_707MAHTE", "1Y5j74ZERXUCMHQ-WLTh9dnolCRdc0lXv", "1QqrhfM2_QiXFYjJinp6spF5t67_HhX_K", "1XoGrFSo5CCedmm6SxkwCkfdmymdzblpa", "180PS3k6NxgY0uv9E4DBvF8yLRBoJUDnQ", "1eKpSMZaDPUiV2wb8X1d9Kd1XDLV4Ud2q", "1ZOR3N0CrCWELsZbSFSHfCcZ-a7w7Vsl6", "1NKZxH-xy3XzpKf_-FzCriI15EnTj20hr", "1XJZbO6VotGDfWPCDZMZrtOIvc9-KGGxY", "14GyHChU-G50NyV5wijv2X-5foV1Sk7De", "1TuGg2rZnoCJZ5pjrAsI7-bF8_qIJk0iJ", "1wrGSzmtPKKPv-roX7ttc2DgtiZcQ0Far", "1Vq-y90Pdbi-b2-qTkORRcQFTef-V-t_Q", "1OehMXr2UXOT0iscu-XlPaKmWsWb-TYcq", "1NlL0_8eXlIqmP_fGwYtvYQb5JGmH93IF", "1DVuM4xXq2P4GTrYCI7JFJvqH2AvQe89t", "1m0gA6uAiQ91FEBogdyaVC1TqYny8jo-v", "1gn42Kmc-deLPsqAgHpZN7RVqtOyWX2oe", "1VgoIP-cs0f97Lnqn5Gct3T08DDrjZ1r8", "1fH2sWQhd8_3yKIeanfCYltr_ck0vCkE7", "1VSv9D0YpzAOUhw_5TQrqma_Tzk80fxr8", "1xwBKT2kJRPhzn7vRBSbHvIexknT1SPBx", "1gGSYb3tkGwtkiHz-Ct2aZ2V5V3thC2wo", "1PNmBs4_IgB7mwDZDxD2HrO39cQOLb8nL", "1NTZbUChGaDlX8uVLQIg6y1nOlpToY7Fh", "1JPhOwRYxRNZkKaPkE7Wmr1CAVnTeorI9", "1AXIR5VmEYXKcfVILn1rtpT9_cLS55H72", "15lt0YMbmZPhF_e4IHceY2QrlJF_raLdY", "1COaE6DhWpG-nU-VqJcO8gCzehX9Wtc3h", "1fqy55hVa9vgg-qTOIQ_CkmQgvPr3Tj_Z", "13zjX6FAstjBw2ghLaR-ureCC-qwtlfQh", "1_DoPD3Xe9jwRuKx5YMpjVnwQ06-Dhymo", "14xVTx9-FKSTX22A9re7cGbIbDA_aYaQ2", "1Guz6JuhcuXlO7ORdp7Kf0gXP1mUOsqj2", "1q7MLj06Iz0ffDES0niircwYWEDjol-GT", "16pPvytKuJlsKAUFp1cB1TNpn8sTzVgbD", "1s7t20rnoJMhvYRcC7jAQyqP5Z0L2D25i", "1WqOMTzSTv0Duy1fjK0vUhy2FPhKS9SBl", "1bZswAoVHFN97jIdabZa7xCIbzQFFQIId", "12jyfS8m3bnXPLyFnuVGrrX5AO_PlCBvA", "1_HNFknUG6KNBJMNd5oESpzCNov2Yb2i1", "1ypL2fukj-6uITmTq23RxHKuu2_jIKlPI", "1HDHV7b2TlNwhF7HrrlqERSef3LW77JyV", "1eVa3rW5POHZ_QxVpmUYodLeQTVsSsBT6", "1thqf4sSY19_8Tvj9pJht4eioUj9qNK2x", "18VSVqk4zXtqKofPN9uWb_J7smbEwLdFS", "1LqfFzPqnBejulLQq0k3emx47BvWGPxAo", "1hqery-ZydmzgkCFwe9ag5xzQDNxXW65o", "1_8RMYOQoWFA4XPoVTTLz8JA5Z8Phd274", "1VVn6ZjJMsusOfMlIpx2SIMoH9sQ_-Q3T", "1p5Z5ZyJ9GyP9U7vVh-Dw9Pcdo4CTJ_6Y", "1HE6jMMusqiC4YpZoveW_FxGTE9ao5BHZ", "1T8AseyrkP4pB1iFrVcdj_uW3k1YKC6xG", "1l-4k61QI005rxrri4y4f1o1DGW8jS_1N", "15Kq7xJTN-tebg4Q7ZUenpJOwm1g-bRhv", "1MU9McEMbyyDoVgCsvnqicLoxPm_41bQx"];
@@ -562,14 +565,16 @@ mark(-1);addEventListener('load',spyNow);
 
 /* ---------- name intro: every letter is cut from the reference logo itself along the dark gaps between letters, so no two pieces overlap and together they are the logo, pixel for pixel ---------- */
 const NP=[["B", 1.4679, 4.3902, 23.3028, 74.4715, 0], ["H", 19.633, 14.4715, 17.37, 54.3089, 1], ["A", 31.2538, 15.6098, 15.1682, 53.0081, 2], ["R", 45.3211, 15.935, 15.9633, 54.6341, 3], ["G", 57.1865, 15.935, 16.6361, 59.187, 4], ["A", 68.5627, 15.6098, 16.8807, 53.8211, 5], ["V", 82.9358, 15.935, 15.4128, 52.6829, 6], ["L1", 29.7248, 68.2927, 60.4893, 7.1545, 7], ["K", 28.1957, 72.8455, 9.3578, 18.5366, 8], ["A", 35.3517, 72.5203, 8.3792, 18.8618, 9], ["M", 43.3028, 72.6829, 9.7859, 18.8618, 10], ["A", 51.0703, 72.5203, 8.2569, 18.8618, 11], ["N", 58.9602, 72.5203, 9.052, 18.8618, 12], ["U", 66.789, 72.8455, 8.1957, 18.6992, 13], ["R", 73.5168, 73.1707, 8.3792, 18.2114, 14], ["U", 80.7339, 72.6829, 8.8073, 18.8618, 15], ["L2", 27.5841, 92.1951, 61.3456, 3.4146, 16]];
-const logo=$('logo'),lite=matchMedia('(max-width:700px)').matches;
+// each piece file is cropped to its own letter (same pixels, a fraction of the memory); CR = its box in % of the logo
+const CR=[[1.34557, 3.90244, 23.60856, 75.28455], [19.44954, 13.98374, 17.67584, 55.12195], [31.07034, 15.28455, 15.47401, 53.82114], [45.13761, 15.60976, 16.26911, 55.28455], [57.00306, 15.60976, 16.9419, 60.0], [68.44037, 15.28455, 17.12538, 54.63415], [82.81346, 15.60976, 15.65749, 53.49593], [29.60245, 67.96748, 60.79511, 7.96748], [28.01223, 72.35772, 9.66361, 19.34959], [35.22936, 72.03252, 8.68502, 19.6748], [43.18043, 72.19512, 10.09174, 19.6748], [50.88685, 72.03252, 8.56269, 19.6748], [58.77676, 72.03252, 9.3578, 19.6748], [66.66667, 72.35772, 8.44037, 19.5122], [73.33333, 72.68293, 8.68502, 19.02439], [80.55046, 72.19512, 9.11315, 19.6748], [27.46177, 91.70732, 61.65138, 4.22764]];
+const logo=$('logo'),lite=matchMedia('(max-width:700px)').matches||LOW;
 const sheen=document.createElement('span');sheen.className='sheen';
 const mkp=(k,z,cls)=>{const [n,x,y,w,h]=NP[k];const el=document.createElement(cls==='lit'?'span':'img');
  if(cls==='lit'){el.className='lit';Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',zIndex:z});
   // the piece image covers the whole logo; size and place its mask so only this letter's own pixels catch the light
-  const ms=(1e4/w)+'% '+(1e4/h)+'%',mp=(100*x/(100-w))+'% '+(100*y/(100-h))+'%';
+  const [cx,cy,cw,ch]=CR[k],ms=(100*cw/w)+'% '+(100*ch/h)+'%',mp=(cw===w?0:100*(cx-x)/(w-cw))+'% '+(ch===h?0:100*(cy-y)/(h-ch))+'%';
   el.style.setProperty('--m','url(assets/home/px'+(k+1)+'.webp)');el.style.webkitMaskSize=el.style.maskSize=ms;el.style.webkitMaskPosition=el.style.maskPosition=mp}
- else{Object.assign(el.style,{left:0,top:0,width:'100%',height:'100%',zIndex:z,transformOrigin:(x+w/2)+'% '+(y+h/2)+'%'});
+ else{const [cx,cy,cw,ch]=CR[k];Object.assign(el.style,{left:cx+'%',top:cy+'%',width:cw+'%',height:ch+'%',zIndex:z,transformOrigin:(100*(x+w/2-cx)/cw)+'% '+(100*(y+h/2-cy)/ch)+'%'});
   el.src='assets/home/px'+(k+1)+'.webp';el.alt='';el.decoding='async';el.className='pc'+(cls?' '+cls:'')}
  return el};
 // build in the reference's own stacking order, so the finished pieces are pixel for pixel the logo image
@@ -598,7 +603,7 @@ function intro3d(){
  let t=250;
  [0,1,2,3,4,5,6].forEach((k,i)=>{const p=PCS[k],d=i%2?-1:1,dur=i?520:600;
   const tz=i?520+rnd(k+3)*260:700,tx=i?d*(-30-rnd(k+5)*30):-8,ty=(rnd(k+7)-.5)*40,ry=i?d*(26+rnd(k)*14):10,rx=i?(rnd(k+9)-.5)*30:14;
-  const W_=NP[k][3]/100,H_=NP[k][4]/100;
+  const W_=NP[k][3]/CR[k][2],H_=NP[k][4]/CR[k][3];
   const from='perspective(1200px) translate3d('+tx*W_+'%,'+ty*H_+'%,'+tz+'px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
   const land='perspective(1200px) translate3d(0,0,-22px)',rest='perspective(1200px) translate3d(0,0,0)';
   A(p.main,[{transform:from,opacity:0,zIndex:60},{opacity:1,offset:.16},{transform:land,offset:.7,zIndex:p.z},{transform:rest,opacity:1,zIndex:p.z}],{duration:dur,delay:t,easing:SLAM});
@@ -610,9 +615,9 @@ function intro3d(){
  // 3. KAMANURU
  t+=200;
  [8,9,10,11,12,13,14,15].forEach(k=>{const p=PCS[k],dur=440;
-  const from='perspective(900px) translate3d(0,'+(-110*NP[k][4]/100)+'%,40px) rotateX(-80deg)',rest='perspective(900px) translate3d(0,0,0) rotateX(0deg)';
-  A(p.main,[{transform:from,opacity:0,transformOrigin:(NP[k][1]+NP[k][3]/2)+'% '+NP[k][2]+'%',zIndex:60},{opacity:1,offset:.28},{transform:rest,opacity:1,transformOrigin:(NP[k][1]+NP[k][3]/2)+'% '+NP[k][2]+'%',zIndex:p.z}],{duration:dur,delay:t,easing:DROP});
-  [p.g1,p.g2].forEach((g,j)=>A(g,[{transform:from,opacity:0,transformOrigin:(NP[k][1]+NP[k][3]/2)+'% '+NP[k][2]+'%',zIndex:59-j},{opacity:j?.18:.32,offset:.3},{transform:rest,opacity:0,transformOrigin:(NP[k][1]+NP[k][3]/2)+'% '+NP[k][2]+'%',zIndex:p.z}],{duration:dur,delay:t+(j+1)*40,easing:DROP}));
+  const from='perspective(900px) translate3d(0,'+(-110*NP[k][4]/CR[k][3])+'%,40px) rotateX(-80deg)',hinge=(100*(NP[k][1]+NP[k][3]/2-CR[k][0])/CR[k][2])+'% '+(100*(NP[k][2]-CR[k][1])/CR[k][3])+'%',rest='perspective(900px) translate3d(0,0,0) rotateX(0deg)';
+  A(p.main,[{transform:from,opacity:0,transformOrigin:hinge,zIndex:60},{opacity:1,offset:.28},{transform:rest,opacity:1,transformOrigin:hinge,zIndex:p.z}],{duration:dur,delay:t,easing:DROP});
+  [p.g1,p.g2].forEach((g,j)=>A(g,[{transform:from,opacity:0,transformOrigin:hinge,zIndex:59-j},{opacity:j?.18:.32,offset:.3},{transform:rest,opacity:0,transformOrigin:hinge,zIndex:p.z}],{duration:dur,delay:t+(j+1)*40,easing:DROP}));
   sweep(p,t+dur*.6,360);t+=SSTEP});
  // 4. second rail closes the lockup
  rail(PCS[16],t+40);
@@ -640,8 +645,8 @@ const carFilm=(()=>{let view=null,vids=null,cur=0,raf=0,swapping=false,paused=fa
   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.clearColor(0,0,0,0);return {cv,gl}};
- const size=v=>{const r=v.cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w&&h&&(v.cv.width!==w||v.cv.height!==h)){v.cv.width=w;v.cv.height=h}};
- const paint=src=>{if(!view||!src||src.readyState<2)return;size(view);const g=view.gl;g.viewport(0,0,view.cv.width,view.cv.height);
+ const size=v=>{const r=v.cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,TOUCH||LOW?1.25:1.5),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w&&h&&(v.cv.width!==w||v.cv.height!==h)){v.cv.width=w;v.cv.height=h}};
+ let pv=null,pt=-1;const paint=(src,force)=>{if(!view||!src||src.readyState<2)return;if(!force&&src===pv&&src.currentTime===pt)return;pv=src;pt=src.currentTime;size(view);const g=view.gl;g.viewport(0,0,view.cv.width,view.cv.height);
   try{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,src)}catch(e){return}g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLE_STRIP,0,4)};
  const url=()=>{const t=document.createElement('video');return t.canPlayType('video/mp4; codecs="avc1.640028"')?'assets/career/car/car.mp4':'assets/career/car/car.webm'};
  const make=()=>{if(vids)return;const u=url();vids=[0,1].map(()=>{const v=document.createElement('video');Object.assign(v,{muted:true,loop:false,playsInline:true,preload:'auto',src:u});v.setAttribute('playsinline','');v.setAttribute('muted','');return v})};
@@ -649,6 +654,7 @@ const carFilm=(()=>{let view=null,vids=null,cur=0,raf=0,swapping=false,paused=fa
   v.readyState>=1?go():v.addEventListener('loadedmetadata',go,{once:true})});
  const FR=1/24;
  const tick=()=>{raf=0;if(mode==='idle'||paused)return;const a=vids[cur],b=vids[1-cur];
+  if(mode==='hold'){paint(a,1);return}  // parked: one frame is enough, nothing to redraw
   if(mode==='spin'){
    // hand over to the waiting decoder one frame before the end, so the turn never pauses
    if(!swapping&&a.duration&&a.currentTime>=a.duration-FR*1.5&&b.readyState>=2){swapping=true;const p=b.play();
@@ -661,7 +667,8 @@ const carFilm=(()=>{let view=null,vids=null,cur=0,raf=0,swapping=false,paused=fa
   paint(vids[cur]);raf=requestAnimationFrame(tick)};
  const loop=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  return {
-  add(cv){if(!cv)return false;view=mk(cv);make();return !!view},
+  add(cv){if(!cv)return false;view=mk(cv);return !!view},
+  warm(){make()},
   // show one still frame (the car parked side-on), decoders ready to turn from there
   async hold(t){make();mode='hold';vids.forEach(v=>v.pause());await seek(vids[cur],t);const o=vids[1-cur];o.currentTime=0;paint(vids[cur]);loop()},
   // turn once, all the way round, and stop where it began
@@ -720,6 +727,7 @@ $('apz').addEventListener('click',e=>{apPaused=!apPaused;e.currentTarget.setAttr
 strip.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);apPlay()}});
 $('stage').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')apNext(-1);if(e.key==='ArrowRight')apNext(1)});
 show(0,true);apPlay();
+new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on)apPlay();else{clearInterval(apTimer);apbar.getAnimations().forEach(a=>a.pause())}}).observe($('stage'));
 
 /* ---------- videos: ejecting reel stack ---------- */
 const stack=$('stack'),trk=$('trk'),vx=$('vx'),VN=VIDS.length;let vi=0,vTimer;
@@ -738,6 +746,7 @@ stack.addEventListener('pointerenter',()=>vx.classList.add('paused'));stack.addE
 stack.addEventListener('focusin',()=>vx.classList.add('paused'));stack.addEventListener('focusout',()=>vx.classList.remove('paused'));
 let vsx=null;stack.addEventListener('pointerdown',e=>{vsx=e.clientX});addEventListener('pointerup',e=>{if(vsx===null)return;const d=e.clientX-vsx;vsx=null;if(Math.abs(d)>40){vgo(vi+(d<0?1:-1));vplay()}});
 vlay();vplay();
+new IntersectionObserver(es=>{if(es[0].isIntersecting)vplay();else clearInterval(vTimer)}).observe(stack);
 
 /* ---------- career scenes ---------- */
 const truck='<g><rect x="-17" y="-7" width="23" height="14" rx="2" fill="#b9c4bf"/><rect x="7" y="-6" width="10" height="12" rx="2.5" fill="#3ccf7a"/><rect x="13" y="-4.5" width="3" height="9" fill="#0b120f"/></g>';
@@ -815,6 +824,8 @@ const tt=document.getElementById('tt');
    then one full turn while the job card moves Inspect, Estimate, Repair, Deliver; the car drives out and it begins again.
    One clock drives the steps below and the status above, so they can never drift apart. */
 if(tt&&carFilm.add(tt.querySelector('canvas'))){
+ // fetch the car film only when the visitor gets near the Career section, not during the intro
+ {const w=new IntersectionObserver(es=>{if(es[0].isIntersecting){carFilm.warm();w.disconnect()}},{rootMargin:'900px 0px'});w.observe(tt)}
  const s3=tt.closest('.s3'),cv=tt.querySelector('canvas'),steps=[...s3.querySelectorAll('.steps span')],st=s3.querySelector('.call b'),eta=s3.querySelector('.call em');
  const SIDE=283/24,TURN=350/24*1000;  // the frame where the car faces right, side-on; one turn of the film
  const STAT=[['Inspection in progress','Est. delivery: assessing'],['Estimate shared','Est. delivery: today, 5:30 PM'],['Repair in progress','Est. delivery: today, 5:30 PM'],['Ready for delivery ✓','Delivered on time ✓']];
@@ -903,13 +914,14 @@ const io=replay(.12);
 document.querySelectorAll('.rv,.langs').forEach(el=>io.observe(el));
 
 /* ---------- 3D background: dark metal hex wall ---------- */
-try{if(!window.THREE)throw new Error('three.js did not load');bg()}catch(e){console.warn(e)}
+// three.js arrives on its own time (async), so it never holds up the intro; whichever comes second starts the background
+let bgOn=false;window.__bg=()=>{if(bgOn||!window.THREE)return;bgOn=true;try{bg()}catch(e){console.warn(e)}};window.__bg();
 
 
 function bg(){
  /* flowing brushed-steel silk: contour lines of a slow folding field, with emerald light travelling through the folds */
  const R=new THREE.WebGLRenderer({canvas:$('bg'),antialias:false,powerPreference:'high-performance'});
- let PR=Math.min(devicePixelRatio,innerWidth<700?1.5:1.25);R.setPixelRatio(PR);
+ const SOFT=TOUCH||LOW,MINPR=SOFT?.5:.7,FRAME=SOFT?31:0;let PR=Math.min(devicePixelRatio,LOW?.75:TOUCH?1:1.25),still=false,drawn=0,lastSc=-1;R.setPixelRatio(PR);
  const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
  const U={t:{value:0},res:{value:new THREE.Vector2(1,1)},sc:{value:0}};
  const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
@@ -946,8 +958,14 @@ function bg(){
  addEventListener('resize',()=>size());size(1);
  let lt=performance.now(),T=8,acc=0,nf=0;
  const loop=now=>{const raw=now-lt,dt=Math.min(raw/1000,.05);lt=now;T+=dt*(reduce?.2:1);
-  if(raw<200){acc+=raw;if(++nf===90){if(acc/nf>21&&PR>.7){PR=Math.max(.7,PR*.85);size(1)}acc=0;nf=0}}
-  U.t.value=T;U.sc.value=scrollY/innerHeight;R.render(scene,cam);requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+  // phones draw every other frame; the field moves slowly, so 30 fps looks the same and halves the work
+  if(FRAME&&now-drawn<FRAME)return;
+  if(raw<200&&!still){acc+=raw;if(++nf===60){const avg=acc/nf;if(avg>(FRAME?40:21)){if(PR>MINPR){PR=Math.max(MINPR,PR*.8);size(1)}else still=true}acc=0;nf=0}}
+  const sc=scrollY/innerHeight;
+  // a device that cannot keep up even at the lowest resolution keeps a still background that only follows the scroll
+  if(still&&Math.abs(sc-lastSc)<.002)return;
+  drawn=now;lastSc=sc;U.t.value=T;U.sc.value=sc;R.render(scene,cam)};
  requestAnimationFrame(loop)}
 }
 </script>
