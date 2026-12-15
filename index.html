@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bhargav Kamanuru</title>
+<link rel="preload" as="image" href="assets/home/px1.webp">
+<link rel="preload" as="image" href="assets/home/px2.webp">
+<link rel="preload" as="image" href="assets/home/px3.webp">
+<link rel="preload" as="image" href="assets/home/px4.webp">
+<link rel="preload" as="image" href="assets/home/px5.webp">
+<link rel="preload" as="image" href="assets/home/px6.webp">
+<link rel="preload" as="image" href="assets/home/px7.webp">
+<link rel="preload" as="image" href="assets/home/px8.webp">
+<link rel="preload" as="image" href="assets/home/px9.webp">
+<link rel="preload" as="image" href="assets/home/px10.webp">
+<link rel="preload" as="image" href="assets/home/px11.webp">
+<link rel="preload" as="image" href="assets/home/px12.webp">
+<link rel="preload" as="image" href="assets/home/px13.webp">
+<link rel="preload" as="image" href="assets/home/px14.webp">
+<link rel="preload" as="image" href="assets/home/px15.webp">
+<link rel="preload" as="image" href="assets/home/px16.webp">
+<link rel="preload" as="image" href="assets/home/px17.webp">
+<link rel="preload" as="image" href="assets/home/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -133,6 +151,7 @@ h3{font:700 20px/1.3 "Chakra Petch";margin:0 0 6px;color:#f1f7f3}
 .stack{position:relative;height:clamp(420px,52vw,560px);perspective:1300px}
 .vc{position:absolute;left:8%;top:8%;height:84%;aspect-ratio:9/16;text-decoration:none;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.16,1,.3,1),opacity 1.1s cubic-bezier(.16,1,.3,1);--c:14px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));background:#111}
 .vc img{width:100%;height:100%;object-fit:cover}
+.vc::after{content:"";position:absolute;inset:0;background:#050807;opacity:var(--dim,0);transition:opacity 1.1s cubic-bezier(.16,1,.3,1);pointer-events:none;z-index:1}.vc .pl,.vc b{z-index:2}
 .vc .pl{position:absolute;left:50%;top:46%;width:60px;height:60px;margin:-30px;display:grid;place-items:center;border:1px solid var(--g);color:var(--g);background:rgba(6,9,8,.55);border-radius:50%;opacity:0;transition:opacity .4s}
 .vc.on .pl{opacity:1}
 .vc .pl svg{width:22px;height:22px}
@@ -416,7 +435,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
 
   <section id="about">
     <div class="wrap about">
-      <figure class="frame rv"><img src="assets/about/bhargav.jpg" alt="Portrait of Bhargav Kamanuru in a white shirt"><figcaption>Nellore, Andhra Pradesh</figcaption></figure>
+      <figure class="frame rv"><img src="assets/about/bhargav.jpg" loading="lazy" decoding="async" alt="Portrait of Bhargav Kamanuru in a white shirt"><figcaption>Nellore, Andhra Pradesh</figcaption></figure>
       <div class="rv">
         <div class="kick">About me</div>
         <p class="big">I turn a brand's everyday moments into scroll-stopping stories, with a camera, an editor and a stack of AI tools.</p>
@@ -434,7 +453,7 @@ section.off *,section.off *::before,section.off *::after{animation-play-state:pa
       <p class="sub rv">Real work from my Drive. Open any piece to see the full file.</p>
       <div class="ap rv" id="ap">
         <div class="stage" id="stage">
-          <img class="cu" id="cu" alt=""><img class="nx" id="nx" alt="">
+          <img class="cu" id="cu" loading="lazy" alt=""><img class="nx" id="nx" alt="">
           <svg class="iris" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon id="ring" points="50,50 50,50 50,50 50,50 50,50 50,50"/></svg>
           <span class="hud"></span>
           <a class="open" id="apopen" target="_blank" rel="noopener">Open in Drive ↗</a>
@@ -568,7 +587,7 @@ mark(-1);addEventListener('load',spyNow);
 const NP=[["B", 1.4679, 4.3902, 23.3028, 74.4715, 0], ["H", 19.633, 14.4715, 17.37, 54.3089, 1], ["A", 31.2538, 15.6098, 15.1682, 53.0081, 2], ["R", 45.3211, 15.935, 15.9633, 54.6341, 3], ["G", 57.1865, 15.935, 16.6361, 59.187, 4], ["A", 68.5627, 15.6098, 16.8807, 53.8211, 5], ["V", 82.9358, 15.935, 15.4128, 52.6829, 6], ["L1", 29.7248, 68.2927, 60.4893, 7.1545, 7], ["K", 28.1957, 72.8455, 9.3578, 18.5366, 8], ["A", 35.3517, 72.5203, 8.3792, 18.8618, 9], ["M", 43.3028, 72.6829, 9.7859, 18.8618, 10], ["A", 51.0703, 72.5203, 8.2569, 18.8618, 11], ["N", 58.9602, 72.5203, 9.052, 18.8618, 12], ["U", 66.789, 72.8455, 8.1957, 18.6992, 13], ["R", 73.5168, 73.1707, 8.3792, 18.2114, 14], ["U", 80.7339, 72.6829, 8.8073, 18.8618, 15], ["L2", 27.5841, 92.1951, 61.3456, 3.4146, 16]];
 // each piece file is cropped to its own letter (same pixels, a fraction of the memory); CR = its box in % of the logo
 const CR=[[1.34557, 3.90244, 23.60856, 75.28455], [19.44954, 13.98374, 17.67584, 55.12195], [31.07034, 15.28455, 15.47401, 53.82114], [45.13761, 15.60976, 16.26911, 55.28455], [57.00306, 15.60976, 16.9419, 60.0], [68.44037, 15.28455, 17.12538, 54.63415], [82.81346, 15.60976, 15.65749, 53.49593], [29.60245, 67.96748, 60.79511, 7.96748], [28.01223, 72.35772, 9.66361, 19.34959], [35.22936, 72.03252, 8.68502, 19.6748], [43.18043, 72.19512, 10.09174, 19.6748], [50.88685, 72.03252, 8.56269, 19.6748], [58.77676, 72.03252, 9.3578, 19.6748], [66.66667, 72.35772, 8.44037, 19.5122], [73.33333, 72.68293, 8.68502, 19.02439], [80.55046, 72.19512, 9.11315, 19.6748], [27.46177, 91.70732, 61.65138, 4.22764]];
-const logo=$('logo'),lite=matchMedia('(max-width:700px)').matches||LOW;
+const logo=$('logo'),lite=matchMedia('(max-width:700px)').matches||LOW||TOUCH;
 const sheen=document.createElement('span');sheen.className='sheen';
 const mkp=(k,z,cls)=>{const [n,x,y,w,h]=NP[k];const el=document.createElement(cls==='lit'?'span':'img');
  if(cls==='lit'){el.className='lit';Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',zIndex:z});
@@ -591,7 +610,7 @@ let introRun=0;
 function intro3d(){
  const run=++introRun,all=[],root=document.documentElement;
  const done=()=>root.classList.remove('intro-on');
- const fin=()=>{logo.classList.add('ready','settled');tg.classList.remove('wait');tg.classList.add('done')};
+ const fin=()=>spOk.then(()=>{if(run!==introRun)return;logo.classList.add('ready','settled');tg.classList.remove('wait');tg.classList.add('done')});
  tg.classList.remove('done');tg.classList.add('wait');logo.classList.remove('ready','settled');
  if(reduce||!logo.animate){fin();fit();done();return}
  const A=(el,kf,o)=>{if(!el)return;const a=el.animate(kf,Object.assign({fill:'both'},o));all.push(a);return a};
@@ -625,7 +644,8 @@ function intro3d(){
  // 5. one clean pass of light over the whole name, then the untouched logo image takes over
  A(sheen,[{backgroundPosition:'170% 0'},{backgroundPosition:'-70% 0'}],{duration:1100,delay:t+380,easing:GLIDE});
  const end=t+500;
- T(()=>logo.classList.add('ready'),end+200);
+ // the finished logo image takes over only once it has arrived; until then the pieces (same pixels) stay
+ T(()=>spOk.then(()=>{if(run===introRun)logo.classList.add('ready')}),end+200);
  // 6. tagline rolls in, then the page chrome eases in
  T(()=>{fit();tg.classList.remove('wait');const rolls=[...tg.querySelectorAll('.rl')];
   rolls.forEach((r,i)=>r.animate([{transform:'translateY(0)',opacity:0},{opacity:1,offset:.12},{transform:'translateY(-'+(+r.dataset.n)*1.15+'em)',opacity:1}],{duration:720+(i%4)*80,delay:i*22,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'}));
@@ -702,7 +722,9 @@ const fit=()=>{const target=tg.clientWidth;if(!target)return;if(!tgMode)build('o
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 
 const sp=logo.querySelector('.spacer');
-{const imgs=[sp,...PCS.map(p=>p.main)];const ready=Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+// the intro starts as soon as its letters are here (about 300 KB); the full logo image keeps loading alongside
+const spOk=sp.decode?sp.decode().catch(()=>{}):Promise.resolve();
+{const imgs=PCS.map(p=>p.main);const ready=Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
  const fonts=document.fonts?document.fonts.ready:Promise.resolve();
  Promise.race([Promise.all([ready,fonts]),new Promise(r=>setTimeout(r,6000))]).then(()=>{
   const bail=()=>{logo.classList.add('ready','settled');tg.classList.remove('wait');tg.classList.add('done');fit();document.documentElement.classList.remove('intro-on')};
@@ -748,8 +770,8 @@ stack.innerHTML=VIDS.map(([id,t,fi],i)=>'<a class="vc" href="'+D(id)+'" target="
 trk.innerHTML=VIDS.map(([id,t],i)=>'<li><button data-i="'+i+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(t)+'<i></i></button></li>').join('');
 const vcs=[...stack.children],tbs=[...trk.querySelectorAll('button')];
 const vlay=()=>{vcs.forEach((el,i)=>{const o=(i-vi+VN)%VN;el.classList.toggle('on',o===0);el.tabIndex=o===0?0:-1;el.setAttribute('aria-hidden',o!==0);
-  if(o===VN-1){el.style.transform='translate3d(-115%,18%,140px) rotateY(48deg) rotateZ(-10deg)';el.style.opacity=0;el.style.zIndex=60;el.style.filter='none'}
-  else{el.style.transform='translate3d('+(o*15)+'%,'+(-o*5)+'%,'+(-o*150)+'px) rotateY(-14deg)';el.style.opacity=o>5?0:1-o*.15;el.style.zIndex=50-o;el.style.filter=o?'brightness('+(1-o*.13)+') saturate('+(1-o*.12)+')':'none'}});
+  if(o===VN-1){el.style.transform='translate3d(-115%,18%,140px) rotateY(48deg) rotateZ(-10deg)';el.style.opacity=0;el.style.zIndex=60;el.style.setProperty('--dim',0)}
+  else{el.style.transform='translate3d('+(o*15)+'%,'+(-o*5)+'%,'+(-o*150)+'px) rotateY(-14deg)';el.style.opacity=o>5?0:1-o*.15;el.style.zIndex=50-o;el.style.setProperty('--dim',o?Math.min(.75,o*.14).toFixed(2):0)}});
  {const b=tbs[vi].parentNode;trk.scrollTo({top:b.offsetTop-trk.clientHeight/2+b.clientHeight/2,behavior:'smooth'})}
  tbs.forEach((b,i)=>{b.classList.toggle('on',i===vi);b.querySelector('i').style.animation='none';void b.offsetWidth;b.querySelector('i').style.animation=''})};
 const vgo=i=>{vi=(i+VN)%VN;vlay()};
@@ -814,7 +836,7 @@ const showroom='<div class="grid"></div><span class="lab">Showroom floor</span><
  '<g class="sold"><rect x="290" y="56" width="84" height="30" fill="rgba(6,9,8,.85)" stroke="#3ccf7a" stroke-width="2.5"/><text x="332" y="78" text-anchor="middle" fill="#3ccf7a" font-size="19" font-family="Russo One">SOLD</text></g></svg>'+
  '<div class="cnt"><small>Units this month</small><span><i>24<br>25</i></span></div><div class="cyc">'+['Greet','Discover','Demo','Offer','Close','Deliver'].map(t=>'<span><b>'+t+'</b></span>').join('')+'</div></div>';
 const scenes=[
- '<div class="grid"></div><span class="lab">Content engine</span><div class="s5w"><div class="cube" id="cube"><img class="f1" alt=""><img class="f2" alt=""><img class="f3" alt=""><img class="f4" alt=""><img class="f5" alt=""><span class="f6"></span></div><div class="orbit">'+['Reels','Posters','AI creatives','UGC'].map((t,k)=>'<span style="--a:'+(k*90)+'deg"><em>'+t+'</em></span>').join('')+'</div></div>',
+ '<div class="grid"></div><span class="lab">Content engine</span><div class="s5w"><div class="cube" id="cube"><img class="f1" loading="lazy" alt=""><img class="f2" loading="lazy" alt=""><img class="f3" loading="lazy" alt=""><img class="f4" loading="lazy" alt=""><img class="f5" loading="lazy" alt=""><span class="f6"></span></div><div class="orbit">'+['Reels','Posters','AI creatives','UGC'].map((t,k)=>'<span style="--a:'+(k*90)+'deg"><em>'+t+'</em></span>').join('')+'</div></div>',
  '<div class="grid"></div><span class="lab">Fleet control</span><div class="s4"><svg viewBox="0 0 400 300" aria-hidden="true"><path id="rt" class="road" d="'+RT+'"/><path id="rb" class="road" d="'+RB+'"/><path class="lane" d="'+RT+'"/><path class="lane" d="'+RB+'"/>'+pin(34,214,'Depot')+pin(150,148,'Mall',-24)+pin(352,80,'Service',-4)+pin(70,76,'Fuel')+
   '<g>'+truck+'<animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#rt"/></animateMotion></g><g>'+truck+'<animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite" rotate="auto"><mpath href="#rt"/></animateMotion></g><g>'+truck+'<animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1;0;0" keyTimes="0;.4;.5;.9;1" calcMode="linear"><mpath href="#rb"/></animateMotion></g></svg><div class="upt"><small>Fleet uptime</small>98.6%</div><div class="chips">'+['Safety audit','Preventive service','Fuel log','Spare parts'].map((t,k)=>'<span style="--i:'+k+'">'+t+'</span>').join('')+'</div></div>',
  '<div class="grid"></div><span class="lab">Service bay</span><div class="s3"><div class="tt" id="tt"><span class="deck"></span><svg class="deck2" viewBox="0 0 100 30" preserveAspectRatio="none"><ellipse cx="50" cy="15" rx="48" ry="13" fill="none" stroke="#a6f0c4" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg><canvas class="carcv"></canvas><span class="beam"></span></div><div class="call"><b>Bay 03 · waiting</b><em>Est. delivery: —</em></div><div class="steps">'+['Inspect','Estimate','Repair','Deliver'].map((t,k)=>'<span style="--i:'+k+'">'+t+'</span>').join('')+'</div></div>',
@@ -934,7 +956,9 @@ let bgOn=false;window.__bg=()=>{if(bgOn||!window.THREE)return;bgOn=true;try{bg()
 function bg(){
  /* flowing brushed-steel silk: contour lines of a slow folding field, with emerald light travelling through the folds */
  const R=new THREE.WebGLRenderer({canvas:$('bg'),antialias:false,powerPreference:'high-performance'});
- const SOFT=TOUCH||LOW,MINPR=SOFT?.5:.7,FRAME=SOFT?31:0;let PR=Math.min(devicePixelRatio,LOW?.75:TOUCH?1:1.25),still=false,drawn=0,lastSc=-1;R.setPixelRatio(PR);
+ const SOFT=TOUCH||LOW,MINPR=SOFT?.4:.7,FRAME=SOFT?31:0,BUDGET=LOW?2.2e5:TOUCH?3.2e5:1.8e6;
+ const cap=()=>Math.sqrt(BUDGET/Math.max(1,innerWidth*innerHeight));
+ let PR=Math.max(MINPR,Math.min(devicePixelRatio,LOW?.75:TOUCH?1:1.25,cap())),still=false,drawn=0,lastSc=-1;R.setPixelRatio(PR);
  const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
  const U={t:{value:0},res:{value:new THREE.Vector2(1,1)},sc:{value:0}};
  const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
@@ -968,11 +992,13 @@ function bg(){
  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));
  // resize only when the window really changes size (not every time the page grows), and keep the frame rate:
  // if a device cannot hold ~50 fps the field is drawn at a slightly lower resolution, which its soft lines hide
- let lw=0,lh=0;const size=f=>{if(!f&&innerWidth===lw&&innerHeight===lh)return;lw=innerWidth;lh=innerHeight;R.setPixelRatio(PR);R.setSize(lw,lh,false);R.getDrawingBufferSize(U.res.value)};
+ let lw=0,lh=0;const size=f=>{if(!f&&innerWidth===lw&&innerHeight===lh)return;lw=innerWidth;lh=innerHeight;PR=Math.max(MINPR,Math.min(PR,cap()));R.setPixelRatio(PR);R.setSize(lw,lh,false);R.getDrawingBufferSize(U.res.value)};
  addEventListener('resize',()=>size());size(1);
- let lt=performance.now(),T=8,acc=0,nf=0;
+ let lt=performance.now(),T=8,acc=0,nf=0,shown=!SOFT;const cv=$('bg');if(SOFT){cv.style.animation='none';cv.style.opacity=0;cv.style.transition='opacity 1.4s cubic-bezier(.33,0,.2,1)'}
  const loop=now=>{const raw=now-lt,dt=Math.min(raw/1000,.05);lt=now;T+=dt*(reduce?.2:1);
   requestAnimationFrame(loop);
+  if(SOFT&&document.documentElement.classList.contains('intro-on')){lt=now;return}
+  if(!shown){shown=true;cv.style.opacity=1}
   // phones draw every other frame; the field moves slowly, so 30 fps looks the same and halves the work
   if(FRAME&&now-drawn<FRAME)return;
   if(raw<200&&!still){acc+=raw;if(++nf===60){const avg=acc/nf;if(avg>(FRAME?40:21)){if(PR>MINPR){PR=Math.max(MINPR,PR*.8);size(1)}else still=true}acc=0;nf=0}}
